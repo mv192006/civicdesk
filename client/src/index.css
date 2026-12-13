@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-paper font-sans text-gray-900 antialiased; font-size: 16px; }
+  h1, h2, h3, h4 { @apply text-navy; }
+  h2 { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
+  h3 { font-size: 1.125rem; line-height: 1.4; font-weight: 600; }
+  :focus-visible { outline: 3px solid #0B2A5B; outline-offset: 2px; }
+  button, input, select, textarea { font: inherit; }
+  a { color: #1D4ED8; }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply bg-brand-600 text-white hover:bg-brand-700; }
+  .btn-secondary { @apply border border-brand-600 bg-white text-brand-700 hover:bg-brand-50; }
+  .btn-danger { @apply bg-red-700 text-white hover:bg-red-800; }
+  .btn-ghost { @apply text-brand-700 hover:bg-brand-50; }
+  .btn-sm { @apply min-h-11 px-3 py-1.5 text-xs; }
+  .input { @apply min-h-11 w-full rounded border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 placeholder:text-gray-500 focus:border-brand-600 focus:outline-none disabled:bg-gray-100 disabled:text-gray-600; }
+  .input-error { @apply border-red-700; }
+  .card { @apply rounded border border-gray-300 bg-white; }
+  .th { @apply sticky top-0 whitespace-nowrap border-b border-gray-300 bg-gray-100 px-4 py-3 text-left text-sm font-semibold text-gray-700; }
+  .td { @apply border-b border-gray-200 px-4 py-3 text-sm align-middle; }
+  .skip-link { @apply absolute left-3 top-3 z-[100] -translate-y-20 rounded bg-white px-4 py-3 font-semibold text-brand-700 focus:translate-y-0; }
+}
+
+.gov-stripe { height: 4px; background: #F59E0B; }
+.gov-topbar { background: #F3F4F6; border-bottom: 1px solid #D1D5DB; }
+.table-scroll { overflow-x: auto; }
+.input:focus-visible { outline: 3px solid #0B2A5B; outline-offset: 2px; }
+table tbody tr:nth-child(even) { background-color: #F9FAFB; }
+.rounded-lg { border-radius: 5px; }
+.rounded-xl { border-radius: 5px; }
+.rounded-2xl { border-radius: 6px; }
+.text-slate-400, .text-slate-500, .text-gray-400, .text-gray-500 { color: #4B5563; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
